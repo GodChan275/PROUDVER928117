@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ติดต่อเรา</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* 🌈 พื้นหลังและจัดกลางจอ */
+    body {
+      font-family: "Bai Jamjuree", sans-serif;
+      background: linear-gradient(135deg, #ffd6ec, #fff3c8);
+      display: flex;
+      justify-content: center;
+      align-items: center; /* กลางแนวตั้ง */
+      min-height: 100vh;    /* เต็มหน้าจอมือถือ */
+      position: relative;
+      overflow: hidden;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    /* ✨ กุ้งกิ้งลอย */
+    body::before, body::after {
+      content: "";
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255,255,255,0.6), transparent 70%);
+      animation: float 6s ease-in-out infinite;
+      filter: blur(50px);
+    }
+    body::before { top: -200px; left: -150px; }
+    body::after { bottom: -200px; right: -150px; animation-delay: 2s; }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0px); }
+      50% { transform: translateY(40px); }
+    }
+
+    /* 📦 กล่องฟอร์ม */
+    .container {
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      width: 420px;
+      max-width: 100%; /* ยืดหยุ่นเต็มหน้าจอมือถือ */
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(255,180,220,0.6);
+      border: 2px solid #ffd1e8;
+      animation: pop 0.6s ease;
+      box-sizing: border-box;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #d2558f;
+      font-weight: 600;
+      font-size: 1.5rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      border: 1.5px solid #ffbcd4;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 15px;
+      outline: none;
+      background: #fff8fa;
+      transition: 0.25s;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #ff8eb4;
+      box-shadow: 0 0 12px rgba(255,150,190,0.8);
+    }
+
+    textarea {
+      height: 130px;
+      resize: none;
+    }
+
+    /* 💗 ปุ่มเด้งหวาน */
+    button {
+      width: 100%;
+      margin-top: 15px;
+      padding: 15px; /* ปรับให้ใหญ่พอดีมือถือ */
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(120deg, #ff7eb3, #ffdd75);
+      transition: transform 0.25s, box-shadow 0.25s;
+      box-shadow: 0 4px 12px rgba(255,160,200,0.6);
+    }
+
+    button:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 6px 18px rgba(255,150,200,0.8);
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    /* 📱 ปรับสำหรับมือถือเล็ก */
+    @media (max-width: 480px) {
+      .container {
+        padding: 20px;
+      }
+      h2 {
+        font-size: 1.3rem;
+      }
+      input, textarea, button {
+        font-size: 14px;
+        padding: 12px;
+      }
+      textarea {
+        height: 100px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>✨เสนอความคิดเห็น/โครงการ✨</h2>
+
+    <input id="name" placeholder="ชื่อผู้ส่ง (ชื่ออะไรก็ได้)">
+    <br><br>
+    <textarea id="message" placeholder="รายละเอียดโครงการที่เสนอ (จำเป็น)"></textarea>
+
+    <button onclick="sendMessage()">💌 ส่งข้อความ</button>
+  </div>
+
+  <script type="module">
+    import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
+
+    const supabaseUrl = "https://vkkadecyyiqcesydnwro.supabase.co";
+    const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZra2FkZWN5eWlxY2VzeWRud3JvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjI0NDM4NDYsImV4cCI6MjA3ODAxOTg0Nn0.8NAvXsaLHXhmurltWuxLQFH-vpg0om37QWgMHSLGcc0";
+    const supabase = createClient(supabaseUrl, supabaseKey);
+
+    async function sendMessage() {
+      const name = document.getElementById("name").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !message) {
+        alert("⚠️ กรุณากรอกข้อมูลให้ครบก่อนส่งนะคะ 💗");
+        return;
+      }
+
+      const { error } = await supabase.from("proposals").insert([{ name, message }]);
+
+      if (error) return alert("❌ ส่งไม่สำเร็จ: " + error.message);
+
+      window.location.href = "thankyou.html";
+    }
+
+    window.sendMessage = sendMessage;
+  </script>
+</body>
+</html>

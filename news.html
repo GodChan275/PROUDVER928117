@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ประชาสัมพันธ์</title>
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Bai Jamjuree";}
+body{background:#fff3fe;}
+
+/* ✅ หัว */
+.header-banner{
+  text-align:center;
+  padding:40px 10px;
+  background:linear-gradient(135deg,#ffd1dc,#fdbaf0,#ffc8b8);
+  color:#7a4c94;
+  border-radius:0 0 30px 30px;
+}
+
+/* ✅ รายการข่าว */
+.news-list{
+  max-width:900px;
+  margin:25px auto;
+  padding:0 15px;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.news-card{
+  background:white;
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  display:flex;
+  gap:0;
+}
+
+.news-card img{
+  width:180px;
+  object-fit:cover;
+}
+
+.news-info{
+  padding:15px;
+  flex:1;
+}
+
+.news-info h3{
+  color:#7a4c94;
+  margin-bottom:6px;
+}
+
+.news-info small{
+  color:gray;
+}
+
+.news-info a{
+  display:inline-block;
+  margin-top:10px;
+  background:#ff9fd4;
+  padding:6px 12px;
+  border-radius:10px;
+  color:white;
+  text-decoration:none;
+}
+
+/* ✅ มือถือ */
+@media(max-width:768px){
+  .news-card{
+    flex-direction:column;
+  }
+  .news-card img{
+    width:100%;
+    height:170px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header-banner">
+  <h1>📢 ประชาสัมพันธ์</h1>
+  <p>ข่าวกิจกรรม / ประกาศสำคัญ</p>
+</div>
+
+<div class="news-list" id="newsList"></div>
+
+<script>
+const news = [
+  {
+    title:"ประชุมสภานักเรียนประจำเดือน",
+    date:"ประกาศเมื่อ: 3 พฤศจิกายน 2568",
+    img:"https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?w=600",
+    link:"detail.html?id=meeting"
+  },
+  {
+    title:"เปิดรับสมัครตัวแทนการแข่งขันวอลเลย์บอล",
+    date:"ประกาศเมื่อ: 7 พฤศจิกายน 2568",
+    img:"https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=600",
+    link:"detail.html?id=volleyball"
+  },
+  {
+    title:"ประกาศวันหยุดเรียนเนื่องในวันพ่อแห่งชาติ",
+    date:"ประกาศเมื่อ: 5 ธันวาคม 2568",
+    img:"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600",
+    link:"detail.html?id=holiday"
+  }
+];
+
+const list = document.getElementById("newsList");
+news.forEach(n=>{
+  list.innerHTML += `
+  <div class="news-card">
+    <img src="${n.img}">
+    <div class="news-info">
+      <h3>${n.title}</h3>
+      <small>${n.date}</small><br>
+      <a href="${n.link}" target="_blank">อ่านเพิ่มเติม</a>
+    </div>
+  </div>`;
+});
+</script>
+
+</body>
+</html>
